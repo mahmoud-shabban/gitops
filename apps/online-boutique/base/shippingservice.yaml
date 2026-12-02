@@ -26,6 +26,7 @@ spec:
             readOnlyRootFilesystem: true
           ports:
             - containerPort: 50051
+              protocol: TCP
           env:
             - name: PORT
               value: "50051"
@@ -35,9 +36,11 @@ spec:
             periodSeconds: 5
             grpc:
               port: 50051
+              service: ""
           livenessProbe:
             grpc:
               port: 50051
+              service: ""
           resources:
             requests:
               cpu: 100m

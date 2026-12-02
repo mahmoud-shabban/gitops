@@ -26,14 +26,17 @@ spec:
             readOnlyRootFilesystem: true
           ports:
             - containerPort: 8080
+              protocol: TCP
           readinessProbe:
             periodSeconds: 5
             grpc:
               port: 8080
+              service: ""
           livenessProbe:
             periodSeconds: 5
             grpc:
               port: 8080
+              service: ""
           env:
             - name: PORT
               value: "8080"

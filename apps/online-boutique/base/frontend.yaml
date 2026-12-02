@@ -26,6 +26,7 @@ spec:
             readOnlyRootFilesystem: true
           ports:
             - containerPort: 8080
+              protocol: TCP
           readinessProbe:
             initialDelaySeconds: 10
             httpGet:

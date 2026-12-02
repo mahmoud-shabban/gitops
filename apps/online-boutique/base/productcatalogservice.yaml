@@ -26,6 +26,7 @@ spec:
             readOnlyRootFilesystem: true
           ports:
             - containerPort: 3550
+              protocol: TCP
           env:
             - name: PORT
               value: "3550"
@@ -34,9 +35,11 @@ spec:
           readinessProbe:
             grpc:
               port: 3550
+              service: ""
           livenessProbe:
             grpc:
               port: 3550
+              service: ""
           resources:
             requests:
               cpu: 100m

@@ -14,12 +14,6 @@ spec:
         app: adservice
     spec:
       serviceAccountName: adservice
-      # terminationGracePeriodSeconds: 5
-      # securityContext:
-      #   fsGroup: 1000
-      #   runAsGroup: 1000
-      #   runAsNonRoot: true
-      #   runAsUser: 1000
       containers:
         - name: server
           image: coralsparrow/adservice:c7cb6d5b
@@ -31,10 +25,11 @@ spec:
             privileged: false
             readOnlyRootFilesystem: true
           ports:
-          - containerPort: 9555
+            - containerPort: 9555
+              protocol: TCP
           env:
-          - name: PORT
-            value: "9555"
+            - name: PORT
+              value: "9555"
           resources:
             requests:
               cpu: 200m
@@ -47,11 +42,13 @@ spec:
             periodSeconds: 15
             grpc:
               port: 9555
+              service: ""
           livenessProbe:
             initialDelaySeconds: 20
             periodSeconds: 15
             grpc:
               port: 9555
+              service: ""
   # The rollback window provides a way to fast track deployments to
   # previously deployed versions.
   # Optional, and by default is not set.
@@ -83,9 +80,9 @@ spec:
   selector:
     app: adservice
   ports:
-  - name: grpc
-    port: 9555
-    targetPort: 9555
+    - name: grpc
+      port: 9555
+      targetPort: 9555
 ---
 apiVersion: v1
 kind: ServiceAccount

@@ -26,6 +26,7 @@ spec:
             readOnlyRootFilesystem: true
           ports:
             - containerPort: 7070
+              protocol: TCP
           env:
             - name: REDIS_ADDR
               value: "redis-cart:6379"
@@ -40,11 +41,13 @@ spec:
             initialDelaySeconds: 15
             grpc:
               port: 7070
+              service: ""
           livenessProbe:
             initialDelaySeconds: 15
             periodSeconds: 10
             grpc:
               port: 7070
+              service: ""
   # The rollback window provides a way to fast track deployments to
   # previously deployed versions.
   # Optional, and by default is not set.
