@@ -12,3 +12,8 @@ patches:
       version: v1alpha1
       kind: Rollout
     path: replicas-patch.yaml
+
+images:
+  - name: coralsparrow/frontend
+    # newName: coralsparrow/frontend
+    newTag: v2.0.0
