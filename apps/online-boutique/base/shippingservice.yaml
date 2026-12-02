@@ -56,7 +56,7 @@ spec:
   strategy:
     blueGreen:
       activeService: active-shippingservice
-      previewService: preview-shippingservice
+      # previewService: preview-shippingservice
 
       # Indicates if the rollout should automatically promote the new ReplicaSet
       # to the active service or enter a paused state. If not specified, the
