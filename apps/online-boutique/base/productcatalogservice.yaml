@@ -55,6 +55,7 @@ spec:
   strategy:
     blueGreen:
       activeService: active-productcatalogservice
+      # previewService: preview-productcatalogservice
 
       # Indicates if the rollout should automatically promote the new ReplicaSet
       # to the active service or enter a paused state. If not specified, the
@@ -81,6 +82,21 @@ spec:
     - name: grpc
       port: 3550
       targetPort: 3550
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: preview-productcatalogservice
+#   labels:
+#     app: productcatalogservice
+# spec:
+#   type: ClusterIP
+#   selector:
+#     app: productcatalogservice
+#   ports:
+#     - name: grpc
+#       port: 3550
+#       targetPort: 3550
 ---
 apiVersion: v1
 kind: ServiceAccount

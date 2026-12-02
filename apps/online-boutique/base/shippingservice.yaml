@@ -56,6 +56,7 @@ spec:
   strategy:
     blueGreen:
       activeService: active-shippingservice
+      previewService: preview-shippingservice
 
       # Indicates if the rollout should automatically promote the new ReplicaSet
       # to the active service or enter a paused state. If not specified, the
@@ -87,3 +88,18 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: shippingservice
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: preview-shippingservice
+#   labels:
+#     app: shippingservice
+# spec:
+#   type: ClusterIP
+#   selector:
+#     app: shippingservice
+#   ports:
+#     - name: grpc
+#       port: 50051
+#       targetPort: 50051

@@ -92,6 +92,7 @@ spec:
   strategy:
     blueGreen:
       activeService: active-frontend
+      previewService: preview-frontend
 
       # Indicates if the rollout should automatically promote the new ReplicaSet
       # to the active service or enter a paused state. If not specified, the
@@ -122,9 +123,25 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: preview-frontend
+  labels:
+    app: frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: active-frontend-external
   labels:
     app: frontend
+    version: v1
 spec:
   type: LoadBalancer
   selector:
