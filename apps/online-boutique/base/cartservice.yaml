@@ -16,7 +16,7 @@ spec:
       serviceAccountName: cartservice
       containers:
         - name: server
-          image: coralsparrow/cartservice:c7cb6d5b
+          image: coralsparrow/cartservice:v1.0.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

@@ -16,7 +16,7 @@ spec:
       serviceAccountName: currencyservice
       containers:
         - name: server
-          image: coralsparrow/currencyservice:c7cb6d5b
+          image: coralsparrow/currencyservice:v1.0.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

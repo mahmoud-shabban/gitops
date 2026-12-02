@@ -16,7 +16,7 @@ spec:
       serviceAccountName: shippingservice
       containers:
         - name: server
-          image: coralsparrow/shippingservice:c7cb6d5b
+          image: coralsparrow/shippingservice:v1.0.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

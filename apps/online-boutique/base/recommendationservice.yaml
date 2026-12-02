@@ -16,7 +16,7 @@ spec:
       serviceAccountName: recommendationservice
       containers:
         - name: server
-          image: coralsparrow/recommendationservice:c7cb6d5b
+          image: coralsparrow/recommendationservice:v1.0.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

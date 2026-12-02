@@ -77,7 +77,7 @@ spec:
                 - ALL
             privileged: false
             readOnlyRootFilesystem: true
-          image: coralsparrow/loadgenerator:c7cb6d5b
+          image: coralsparrow/loadgenerator:v1.0.0
           env:
             - name: FRONTEND_ADDR
               value: "active-frontend:80"

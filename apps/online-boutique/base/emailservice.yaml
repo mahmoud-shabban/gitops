@@ -16,7 +16,7 @@ spec:
       serviceAccountName: emailservice
       containers:
         - name: server
-          image: coralsparrow/emailservice:c7cb6d5b
+          image: coralsparrow/emailservice:v1.0.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

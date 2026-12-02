@@ -16,7 +16,7 @@ spec:
       serviceAccountName: frontend
       containers:
         - name: server
-          image: coralsparrow/frontend:c7cb6d5b
+          image: coralsparrow/frontend:v1.0.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

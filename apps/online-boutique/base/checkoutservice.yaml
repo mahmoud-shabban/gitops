@@ -16,7 +16,7 @@ spec:
       serviceAccountName: checkoutservice
       containers:
         - name: server
-          image: coralsparrow/checkoutservice:c7cb6d5b
+          image: coralsparrow/checkoutservice:v1.0.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

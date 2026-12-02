@@ -16,7 +16,7 @@ spec:
       serviceAccountName: productcatalogservice
       containers:
         - name: server
-          image: coralsparrow/productcatalogservice:c7cb6d5b
+          image: coralsparrow/productcatalogservice:v1.0.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
