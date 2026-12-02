@@ -7,6 +7,7 @@ resources:
 namespace: dev
 
 patches:
+  - disable-autopromotion-patch.yaml
   - target:
       group: argoproj.io
       version: v1alpha1
@@ -16,4 +17,4 @@ patches:
 images:
   - name: coralsparrow/frontend
     # newName: coralsparrow/frontend
-    newTag: v2.0.0
+    newTag: v1.0.0
