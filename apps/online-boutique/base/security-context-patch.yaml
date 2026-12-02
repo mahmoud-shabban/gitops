@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: dummy
+spec:
+  template:
+    spec:
+      terminationGracePeriodSeconds: 5
+      # pod securit context is applied to all containers in the pod
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
