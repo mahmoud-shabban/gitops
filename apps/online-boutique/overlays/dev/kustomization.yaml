@@ -7,7 +7,7 @@ resources:
 namespace: dev
 
 patches:
-  - disable-autopromotion-patch.yaml
+  - path: disable-autopromotion-patch.yaml
   - target:
       group: argoproj.io
       version: v1alpha1
