@@ -134,22 +134,22 @@ spec:
     - name: http
       port: 80
       targetPort: 8080
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: active-frontend-external
-  labels:
-    app: frontend
-    version: v1
-spec:
-  type: LoadBalancer
-  selector:
-    app: frontend
-  ports:
-    - name: http
-      port: 80
-      targetPort: 8080
+# ---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: active-frontend-external
+#   labels:
+#     app: frontend
+#     version: v1
+# spec:
+#   type: LoadBalancer
+#   selector:
+#     app: frontend
+#   ports:
+#     - name: http
+#       port: 80
+#       targetPort: 8080
 ---
 apiVersion: v1
 kind: ServiceAccount
