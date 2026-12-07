@@ -4,5 +4,15 @@ metadata:
   name: frontend
 spec:
   strategy:
-    blueGreen:
-      autoPromotionEnabled: false
+    blueGreen: null
+    canary:
+      stableService: active-frontend
+      canaryService: preview-frontend
+      steps:
+        - setWeight: 50
+        - pause:
+            duration: 60s
+      stableMetadata:
+        labels:
+          role: stable
+      scaleDownDelaySeconds: 60

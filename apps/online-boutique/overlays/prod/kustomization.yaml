@@ -8,6 +8,7 @@ namespace: prod
 
 patches:
   # - path: disable-autopromotion-patch.yaml
+  - path: set-canary-patch.yaml
   - target:
       group: argoproj.io
       version: v1alpha1
@@ -17,4 +18,4 @@ patches:
 images:
   - name: coralsparrow/frontend
     # newName: coralsparrow/frontend
-    newTag: v1.0.0
+    newTag: v2.0.0
