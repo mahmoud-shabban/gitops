@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+namespace: prod
+
+patches:
+  # - path: disable-autopromotion-patch.yaml
+  - target:
+      group: argoproj.io
+      version: v1alpha1
+      kind: Rollout
+    path: replicas-patch.yaml
+
+images:
+  - name: coralsparrow/frontend
+    # newName: coralsparrow/frontend
+    newTag: v1.0.0
