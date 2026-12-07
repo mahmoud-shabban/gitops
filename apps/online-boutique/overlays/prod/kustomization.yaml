@@ -18,4 +18,8 @@ patches:
 images:
   - name: coralsparrow/frontend
     # newName: coralsparrow/frontend
-    newTag: v2.0.0
+    newTag: v3.0.0
+  - name: coralsparrow/productcatalogservice
+    newTag: v3.0.0
+  - name: coralsparrow/shippingservice
+    newTag: v3.0.0
