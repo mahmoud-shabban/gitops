@@ -15,4 +15,4 @@ spec:
       stableMetadata:
         labels:
           role: stable
-      scaleDownDelaySeconds: 60
+      # scaleDownDelaySeconds: 60
