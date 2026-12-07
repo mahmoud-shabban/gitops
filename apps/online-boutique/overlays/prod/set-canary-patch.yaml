@@ -16,3 +16,39 @@ spec:
         labels:
           role: stable
       # scaleDownDelaySeconds: 60
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: shippingservice
+spec:
+  strategy:
+    blueGreen: null
+    canary:
+      stableService: active-shippingservice
+      # canaryService: preview-shippingservice
+      steps:
+        - setWeight: 50
+        - pause:
+            duration: 60s
+      stableMetadata:
+        labels:
+          role: stable
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: productcatalogservice
+spec:
+  strategy:
+    blueGreen: null
+    canary:
+      stableService: active-productcatalogservice
+      # canaryService: preview-productcatalogservice
+      steps:
+        - setWeight: 50
+        - pause:
+            duration: 60s
+      stableMetadata:
+        labels:
+          role: stable
